@@ -172,5 +172,28 @@ window.PORTFOLIO_WORKS = [
       { "label": "開啟線上儀表板", "url": "https://script.google.com/macros/s/AKfycbxGdaLpxrFnsJVx-AeuZD-wm_eUSsAx6GSIpQQT7tg62XFbKymWLrruz9OSCDrwAKY7mw/exec" }
     ],
     "completedAt": "2026-11-11"
+  },
+  {
+    "id": "goutie-staff-scheduling-web",
+    "title": "鍋貼店員工排班系統：Google Apps Script 員工自助網頁",
+    "category": "product-demo",
+    "summary": "把排班與薪資試算表做成員工自助網頁：點選星座卡片進入，就能查看班表、匯出行事曆、線上請假、設定可上班班別與查看薪資明細。",
+    "description": "延續排班與薪資試算表，補上加班費、請假扣薪與薪資明細（應發、應扣、實發）後，把資料轉成 Google 試算表，再用 Google Apps Script 做成給員工自己操作的排班網頁。\n\n員工點選自己的星座卡片進入系統後，可以：查看月班表，每天的白天與晚上人數是否達標會以顏色標示；把自己的班表匯出到 Google 行事曆，或下載 .ics 檔加入 iPhone 行事曆；線上新增假單，選擇日期、假別與整班或部分時段，請假時數由系統計算；勾選自己可以上班的班別；查看個人薪資明細並下載 PDF。薪資頁另外設計 4 位數查詢密碼，保護個人隱私（作業展示版可直接查看）。\n\n資料流程：員工在網頁操作，前端把請求傳給 Apps Script 後端，後端讀寫 Google 試算表後，網頁再更新畫面。介面採深色星空主題與 RWD 響應式設計，手機也能操作；程式由 Claude 協助產生、修改與除錯。",
+    "badge": "課堂練習・虛構資料",
+    "notice": "本作品為課堂練習，員工姓名、班表與薪資皆為虛構資料。系統需以 Google 帳號登入，屬於內部使用工具，因此不提供公開連結，改以截圖呈現。",
+    "tools": ["Google 試算表", "Google Apps Script", "HTML／CSS／JavaScript", "Google 行事曆", "Claude"],
+    "coverImage": "works/goutie-staff-scheduling-web/employee-cards.jpg",
+    "preview": [
+      { "type": "image", "src": "works/goutie-staff-scheduling-web/employee-cards.jpg", "alt": "鍋貼排班系統首頁：7 張員工卡片，每位員工配一個星座徽章與員工編號", "caption": "員工卡片：點選自己的卡片進入系統" },
+      { "type": "image", "src": "works/goutie-staff-scheduling-web/monthly-schedule.jpg", "alt": "月班表：每位員工每天的上班時間或休假，下方統計白天與晚上人數，並附圖例說明", "caption": "月班表：人數是否達標以顏色標示，可匯出到 Google 或 iPhone 行事曆" },
+      { "type": "image", "src": "works/goutie-staff-scheduling-web/leave-request.jpg", "alt": "新增假單表單：請假日期、假別、整班或部分時段、請假起訖時間", "caption": "線上請假：選日期與時段，時數由系統計算" },
+      { "type": "image", "src": "works/goutie-staff-scheduling-web/shift-availability.jpg", "alt": "班別維護：勾選早班、早午班、午晚班、晚班等可上班時段", "caption": "班別維護：員工自行勾選可上班的班別" },
+      { "type": "image", "src": "works/goutie-staff-scheduling-web/payroll-lock.jpg", "alt": "薪資明細上鎖畫面：輸入 4 位數薪資查詢密碼", "caption": "薪資隱私：查看前需輸入 4 位數查詢密碼" },
+      { "type": "image", "src": "works/goutie-staff-scheduling-web/payroll-detail.jpg", "alt": "個人薪資明細：本薪、獎金、加班費、勞健保自付額與實發薪資，可下載 PDF", "caption": "薪資明細：應發、應扣與實發薪資，可下載 PDF" },
+      { "type": "image", "src": "works/goutie-staff-scheduling-web/payroll-pdf.jpg", "alt": "下載的 2026 年 6 月薪資明細表 PDF：員工資料、應發項目、扣款項目（含請假扣薪）與實發薪資", "caption": "下載的薪資明細 PDF：含加班費與請假扣薪" },
+      { "type": "image", "src": "works/goutie-staff-scheduling-web/mobile-cards.jpg", "alt": "手機版畫面：員工卡片改為單欄排列", "caption": "手機版：RWD 響應式設計" },
+      { "type": "image", "src": "works/goutie-staff-scheduling-web/zodiac-badges.jpg", "alt": "十二星座守護徽章概念圖：紫金色圓形徽章", "caption": "十二星座守護徽章概念圖：員工卡片使用的頭像" }
+    ],
+    "completedAt": "2026-11-13"
   }
 ];

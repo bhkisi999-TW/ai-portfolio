@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261113a">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261115b">
 </head>
 <body>
   <canvas class="fx" id="fx" aria-hidden="true"></canvas>
@@ -52,22 +52,39 @@
             <span class="about__tag">AI 生成</span>
           </div>
           <div class="about__body">
-            <h2 class="about__name" id="about-name">BOYI HONG</h2>
-            <p class="about__title">AI 應用規劃｜數位內容 × 商業企劃</p>
+            <!-- 名字與職稱在左、三個數字在右（電腦版）；手機版自動改成上下排列 -->
+            <div class="about__head">
+              <div class="about__id">
+                <h2 class="about__name" id="about-name">BOYI HONG</h2>
+                <p class="about__title">AI 應用整合｜內容生成 × 流程自動化</p>
+              </div>
+              <dl class="about__stats">
+                  <div><dt>跨領域實務</dt><dd>13<small>年</small></dd></div>
+                  <div><dt>AI 實戰作品</dt><dd><span id="stat-works">00</span><small>件</small></dd></div>
+                  <div><dt>AI 工具</dt><dd>11<small>種</small></dd></div>
+                </dl>
+            </div>
             <ul class="about__edu">
               <li>國立臺北商業大學 企業管理系（2026 年畢業）</li>
               <li>國立臺北大學 青年 AI 實戰養成班（進行中）</li>
             </ul>
-            <p class="about__lead"><strong>這個網站就是我的代表作。</strong>從電路板背景、滑鼠電流、作品篩選到影音播放，都是我與 Claude 協作、從零打造。也擅長把商業想法交給 AI，變成企畫、品牌視覺與短影音。</p>
+            <p class="about__lead"><strong>從一個想法，到能被使用的成果。</strong>我用 AI 完成企畫、內容與設計，再用自動化與網頁工具把它做成系統、部署上線。這個網站，就是我與 Claude 一起從零打造的代表作。</p>
             <div class="about__meta">
-              <dl class="about__stats">
-                <div><dt>跨領域實務</dt><dd>13<small>年</small></dd></div>
-                <div><dt>AI 實戰作品</dt><dd><span id="stat-works">00</span><small>件</small></dd></div>
-                <div><dt>AI 工具</dt><dd>07<small>種</small></dd></div>
-              </dl>
-              <ul class="about__tools" aria-label="常用 AI 工具">
-                <li>Claude</li><li>ChatGPT</li><li>Gemini</li><li>Google Flow</li><li>Google Vids</li><li>Canva AI</li><li>CapCut</li>
-              </ul>
+                <!-- 工具標籤分兩組；只放「沒接觸過就不會知道」的工具，太基礎的（Excel、Google 試算表單獨使用）不列 -->
+              <div class="about__toolsets">
+                <div class="about__toolset">
+                  <span class="about__toolset-label">AI 工具</span>
+                  <ul class="about__tools" aria-label="AI 工具">
+                    <li>Claude</li><li>Claude Code</li><li>Claude for Excel</li><li>ChatGPT</li><li>Gemini</li><li>Gemini Notebook</li><li>Google Opal</li><li>Google Flow</li><li>Google Vids</li><li>Canva AI</li><li>CapCut</li>
+                  </ul>
+                </div>
+                <div class="about__toolset">
+                  <span class="about__toolset-label">自動化與開發</span>
+                  <ul class="about__tools about__tools--dev" aria-label="自動化與開發工具">
+                    <li>Make</li><li>Google Sheets × Apps Script</li><li>Excel VBA</li><li>GitHub Pages</li>
+                  </ul>
+                </div>
+              </div>
             </div>
           </div>
         </article>
@@ -129,10 +146,10 @@
     </div>
   </dialog>
 
-  <script src="data/site.js?v=20261113a"></script>
-  <script src="data/works.js?v=20261113a"></script>
-  <script src="data/capabilities.js?v=20261113a"></script>
-  <script src="assets/js/app.js?v=20261113a"></script>
-  <script src="assets/js/fx.js?v=20261113a"></script>
+  <script src="data/site.js?v=20261115b"></script>
+  <script src="data/works.js?v=20261115b"></script>
+  <script src="data/capabilities.js?v=20261115b"></script>
+  <script src="assets/js/app.js?v=20261115b"></script>
+  <script src="assets/js/fx.js?v=20261115b"></script>
 </body>
 </html>

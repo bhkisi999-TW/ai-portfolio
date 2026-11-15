@@ -650,3 +650,32 @@ button.feature__info:hover .feature__more, button.feature__info:focus-visible .f
   .about__title { font-size: 14.5px; }
   .about__edu { font-size: 13px; }
 }
+
+/* 工具標籤分兩組（2026-11-13）：「AI 工具」金色框、「自動化與開發」蒂芬妮藍框 */
+.about__toolsets { display: grid; gap: 6px; flex: 1 1 320px; min-width: 0; }
+.about__toolset { display: flex; align-items: flex-start; gap: 10px; }
+.about__toolset-label { flex: 0 0 auto; min-width: 6.2em; padding-top: 2px; font-size: 12px; font-weight: 700; letter-spacing: .04em; color: var(--tint-lt); white-space: nowrap; }
+.about__toolset .about__tools { margin: 0; flex: 1 1 auto; min-width: 0; }
+.about__tools--dev li { border-color: rgba(129, 216, 208, .7); background: rgba(20, 48, 52, .55); }
+.about__toolset:has(.about__tools--dev) .about__toolset-label { color: var(--teal); }
+@media (min-width: 861px) {
+  .about__toolset .about__tools { gap: 4px; }
+}
+@media (max-width: 560px) {
+  .about__toolset { flex-direction: column; gap: 4px; }
+}
+/* 名字＋職稱在左、三個數字在右，省下一整排的高度 */
+.about__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px 20px; }
+.about__head .about__id { min-width: 0; }
+.about__head .about__stats { display: flex; gap: 16px; margin: 4px 0 0; padding: 0; border: 0; }
+.about__head .about__stats dd { font-size: clamp(20px, 2vw, 26px); }
+.about__head .about__stats dt { font-size: 12px; }
+@media (min-width: 861px) {
+  .about__toolset .about__tools li { font-size: 11px; padding: 0 5px; }
+}
+/* 比較矮的筆電螢幕：再收緊卡片內距，維持一屏看完 */
+@media (min-width: 861px) and (max-height: 620px) {
+  .about__body { padding-top: 14px; padding-bottom: 14px; }
+  .about__meta { margin-top: 8px; padding-top: 8px; }
+  .about__toolsets { gap: 4px; }
+}

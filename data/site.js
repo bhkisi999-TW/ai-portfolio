@@ -10,7 +10,7 @@
 window.PORTFOLIO_SITE = {
   brand: "AI 實戰作品集",
   brandEn: "AI Practice Portfolio",
-  tagline: "把商業想法做成看得見的提案，從企畫、品牌視覺到短影音。",
+  tagline: "從企畫、品牌、短影音，到自動化流程與雲端系統的 AI 實戰紀錄。",
   footerNote: "作品持續更新中"
 };
 

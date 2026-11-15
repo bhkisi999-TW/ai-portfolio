@@ -174,7 +174,8 @@ window.PORTFOLIO_CAPABILITIES = [
       "「新增銷售」表單送出後直接寫回試算表"
     ],
     "evidence": [
-      { "work": "goutie-cloud-automation", "note": "雲端銷售與庫存儀表板" }
+      { "work": "goutie-cloud-automation", "note": "雲端銷售與庫存儀表板" },
+      { "work": "goutie-staff-scheduling-web", "note": "員工自助排班網頁" }
     ]
   }
 ];

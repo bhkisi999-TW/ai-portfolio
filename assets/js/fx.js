@@ -42,7 +42,7 @@
                " .skill__num, .skill__title, .skill__summary, .skill__points li, .skill__evidence-label," +
                " .method .eyebrow, .method__title, .method__num, .method__step-title, .method__text," +
                " .card__meta, .card__cat, .card__title, .card__summary," +
-               " .about__label, .about__name, .about__title, .about__edu li, .about__lead, .about__stats dt, .about__stats dd",
+               " .about__label, .about__name, .about__title, .about__edu li, .about__lead, .about__stats dt, .about__stats dd, .about__toolset-label",
     quietBox: ".hero__actions .btn, .filters .chip, .evidence, .card__more, .about__tag, .about__tools li, .about__cta",
     quietPad: 6,              // 文字與走線之間的間距（px）
     // 人物遮罩：元素加上 data-fx-mask="遮罩圖片網址"（白＝人物），走線會沿人物輪廓繞開
