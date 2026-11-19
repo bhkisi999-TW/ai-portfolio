@@ -174,6 +174,23 @@ window.PORTFOLIO_WORKS = [
     "completedAt": "2026-11-11"
   },
   {
+    "id": "goutie-scheduling-sheet",
+    "title": "鍋貼店智慧排班試算表：AI 自動排班與休假衝突候補",
+    "category": "smart-sheet",
+    "summary": "把排班規則寫清楚交給 AI 排出整月班表，再用公式自動檢查人力、偵測休假衝突並推薦候補人選。",
+    "description": "延續鍋貼店的 Excel 營運系統，這次建立排班與工時管理：員工主檔記錄雇用類型與可配合的班別，排班設定集中管理班別時段、休息與實際工時，再加上休假申請表與排班表，讓主檔、事件紀錄與計算結果分開存放。\n\nAI 自動排班：把可上班班別、已請的假、開店與閉店人力、白天與晚上人數上限、連續上班天數等規則寫進 Prompt，讓 Claude 排出整月班表，並把這套流程存成可重複呼叫的 /auto-schedule Skill。排完不直接相信結果，而是用公式驗收：排班表右側的「每日人力防呆檢核」逐日比對人數上限，月班表也以顏色標示人數是否達標、請假與重複排班。\n\n休假衝突與候補：休假申請和已排的班衝突時，「候補建議」會自動列出衝突日期，並推薦當天沒排班、沒請假、可上該時段、且未連續上班六天的人；找不到人時標示「無人可補，請人工協調」。\n\n另外建立加班明細與工時彙總，並練習用 VBA 跨檔讀取業績報表中的達標日期與獎金設定，作為獎金計算的資料來源。",
+    "badge": "課堂練習・模擬資料",
+    "notice": "本作品為課堂練習，員工姓名、班表與工時皆為虛構資料；排班規則屬於課堂情境，不代表實際勞動法規的計算方式。",
+    "tools": ["Excel", "Claude for Excel", "Excel VBA"],
+    "coverImage": "works/goutie-scheduling-sheet/monthly-schedule.jpg",
+    "preview": [
+      { "type": "image", "src": "works/goutie-scheduling-sheet/monthly-schedule.jpg", "alt": "鍋貼店 6 月月班表：每位員工每天的上班時段或休假，下方統計白天與晚上人數，並附圖例說明", "caption": "月班表：AI 排出的整月班表，人數與請假以顏色標示" },
+      { "type": "image", "src": "works/goutie-scheduling-sheet/leave-conflict-backup.jpg", "alt": "休假衝突自動偵測與候補建議：偵測到 2 筆衝突，一筆推薦兩位候補人選，另一筆標示無人可補", "caption": "休假衝突偵測：自動推薦候補人選，找不到人時提醒人工協調" },
+      { "type": "image", "src": "works/goutie-scheduling-sheet/schedule-checks.jpg", "alt": "排班表與每日人力防呆檢核：排班日期、員工、班別、工時，右側設定開店時間、閉店班別與白天晚上人數上限", "caption": "排班表與每日人力防呆檢核：公式逐日比對人數上限" }
+    ],
+    "completedAt": "2026-11-12"
+  },
+  {
     "id": "goutie-staff-scheduling-web",
     "title": "鍋貼店員工排班系統：Google Apps Script 員工自助網頁",
     "category": "product-demo",

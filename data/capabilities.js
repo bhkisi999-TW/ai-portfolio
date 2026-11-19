@@ -160,7 +160,8 @@ window.PORTFOLIO_CAPABILITIES = [
       "儀表板年月日連動篩選，指標以公式與動態陣列即時更新"
     ],
     "evidence": [
-      { "work": "goutie-excel-data-system", "note": "鍋貼店 Excel 營運系統" }
+      { "work": "goutie-excel-data-system", "note": "鍋貼店 Excel 營運系統" },
+      { "work": "goutie-scheduling-sheet", "note": "智慧排班試算表" }
     ]
   },
   {
