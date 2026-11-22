@@ -42,7 +42,8 @@ window.PORTFOLIO_CAPABILITIES = [
     ],
     "evidence": [
       { "work": "jinyuanbao-year-end-party-2026", "note": "尾牙企畫書第 1、3、4 章" },
-      { "work": "dumpling-shop-startup-pitch", "note": "募資提案簡報" }
+      { "work": "dumpling-shop-startup-pitch", "note": "募資提案簡報" },
+      { "work": "baihai-ai-workflow-prd", "note": "排班管理需求對齊" }
     ]
   },
   {
@@ -57,7 +58,8 @@ window.PORTFOLIO_CAPABILITIES = [
     ],
     "evidence": [
       { "work": "jinyuanbao-year-end-party-2026", "note": "尾牙企畫書第 5、7、12 章" },
-      { "work": "dumpling-shop-startup-pitch", "note": "募資提案簡報" }
+      { "work": "dumpling-shop-startup-pitch", "note": "募資提案簡報" },
+      { "work": "baihai-ai-workflow-prd", "note": "A／B／C 方案比較與決策" }
     ]
   },
   {
@@ -177,6 +179,34 @@ window.PORTFOLIO_CAPABILITIES = [
     "evidence": [
       { "work": "goutie-cloud-automation", "note": "雲端銷售與庫存儀表板" },
       { "work": "goutie-staff-scheduling-web", "note": "員工自助排班網頁" }
+    ]
+  },
+  {
+    "id": "usability-iteration",
+    "icon": "cycle",
+    "title": "可用性測試與原型迭代",
+    "summary": "用 AI 人設模擬使用者找出卡點，依證據決定改不改，再用原型驗證。",
+    "points": [
+      "三位 AI 人設依任務操作，整理出 14 個卡點，只記錄行為證據",
+      "逐條審核改善建議：採用 4、修改 8、不採用 2，並寫下理由",
+      "用 Figma Make 生成可互動原型，二次重測 20 項並標註未測到的部分"
+    ],
+    "evidence": [
+      { "work": "ux-persona-usability-testing", "note": "排班系統卡點紀錄與原型" }
+    ]
+  },
+  {
+    "id": "workflow-prd",
+    "icon": "flow",
+    "title": "AI 工作流設計與 PRD 規格",
+    "summary": "把選定的方案畫成工作流，再寫成工程師能依循的規格文件。",
+    "points": [
+      "用泳道圖畫出 5 個角色的 AI 工作流，從初版補到完成版 v4.0，包含例外路徑",
+      "區分哪些步驟交給 AI、哪些交給固定規則檢查",
+      "整理 10 項功能、9 個驗收情境的 PRD，並把 18 項未決定的事項標為待確認"
+    ],
+    "evidence": [
+      { "work": "baihai-ai-workflow-prd", "note": "泳道圖與 PRD v0.1" }
     ]
   }
 ];

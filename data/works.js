@@ -212,5 +212,53 @@ window.PORTFOLIO_WORKS = [
       { "type": "image", "src": "works/goutie-staff-scheduling-web/zodiac-badges.jpg", "alt": "十二星座守護徽章概念圖：紫金色圓形徽章", "caption": "十二星座守護徽章概念圖：員工卡片使用的頭像" }
     ],
     "completedAt": "2026-11-13"
+  },
+  {
+    "id": "ux-persona-usability-testing",
+    "title": "AI 人設可用性測試：從卡點紀錄到排班系統原型",
+    "category": "prototype-uiux",
+    "summary": "用 AI 人設模擬使用者操作，記錄卡點、逐條決定採用或否決，再用 Figma Make 做成可互動原型，並重測驗證。",
+    "description": "把前面做好的鍋貼店系統拿來做可用性測試：先在 Figma 練習介面與低保真線稿，再讓 AI 扮演不同使用者人設，依指定任務實際操作，只觀察「看到什麼、點哪裡、卡在哪一步」，不讓 AI 同時當設計顧問，避免混淆使用者行為與設計建議。\n\n第一輪（11/16）：針對銷售與庫存儀表板，由店長、資深店員、新進店員三種人設測試，整理出 22 個卡點，例如統計期間不明、庫存在頁面最底部、負庫存看不懂。第二輪用低保真互動模型重測，追蹤 33 項：已解決 8、未解決 14、新發現 11。\n\n第二輪（11/17）：針對員工排班系統，三位人設分別執行「找下一個排班日」「查看班表並找匯出入口」「申請 12/15 事假」，共記錄 14 個卡點。再逐條審核 AI 的改善建議，採用 4、修改 8、不採用 2，每一條都寫下理由；例如固定姓名欄有明確的辨認困難證據所以採用，單純加載入動畫缺乏證據所以不採用。修改後的低保真模型重測 20 項：已解決 6、未解決 8、新發現 6，並誠實標註哪些項目這一輪沒有測到。\n\n最後用 Figma Make 生成可互動原型。生成前先用 ChatGPT 與 Claude 完成角色任務、頁面需求、使用者流程與文字線稿，審查定稿後才轉成指令交給 Figma Make，避免反覆生成消耗點數。原型加入班別完整起訖時間、「我」的標記、日期範圍說明、請假摘要顯示日期、放棄前確認，以及讀取失敗與重試的狀態。",
+    "badge": "課堂練習・AI 模擬測試",
+    "notice": "本作品為課堂練習。所有測試都是 AI 扮演的人設模擬，不是真人使用者測試，結果只反映低保真模型與原型的情況，不代表正式系統已修復。原型使用虛構員工與示意資料，不連接正式系統，可點開連結實際操作。",
+    "tools": ["Figma", "Figma Make", "Claude", "ChatGPT", "Google 試算表"],
+    "coverImage": "works/ux-persona-usability-testing/after-monthly.jpg",
+    "preview": [
+      { "type": "image", "src": "works/ux-persona-usability-testing/before-monthly.jpg", "alt": "改善前的月班表：班別格子只顯示 11、10、18 等數字，標題停在 6 月", "caption": "改善前：班別格子只有數字，看不出上下班時間" },
+      { "type": "image", "src": "works/ux-persona-usability-testing/after-monthly.jpg", "alt": "改善後的原型月班表：班別顯示完整起訖時間，自己的姓名旁有我的標記，並標示日期範圍", "caption": "改善後：完整起訖時間、「我」的標記與日期範圍說明" },
+      { "type": "image", "src": "works/ux-persona-usability-testing/before-leave-form.jpg", "alt": "改善前的新增假單表單：日期欄位與摘要沒有明確呈現所選日期", "caption": "改善前：選好日期後，摘要沒寫出日期" },
+      { "type": "image", "src": "works/ux-persona-usability-testing/after-leave-summary.jpg", "alt": "改善後的原型請假摘要：清楚列出請假日期、時段、預計時數與扣除休息", "caption": "改善後：請假摘要直接列出日期、時段與時數" },
+      { "type": "image", "src": "works/ux-persona-usability-testing/after-discard-confirm.jpg", "alt": "原型的放棄確認視窗：要放棄已填寫的內容嗎，可選繼續填寫或放棄", "caption": "改善後：關閉前先確認，避免已填內容直接消失" },
+      { "type": "image", "src": "works/ux-persona-usability-testing/after-load-error.jpg", "alt": "原型的讀取失敗狀態：顯示無法取得你的班表，並提供重試與返回按鈕", "caption": "例外狀態：讀取失敗時說明原因並提供重試" }
+    ],
+    "links": [
+      { "label": "開啟互動原型（Figma Make）", "url": "https://www.figma.com/make/L1NmMQRGQfBkG05TONjObP/Prototype-Lab%EF%BD%9C%E6%8E%92%E7%8F%AD%E8%A1%A8?p=f" }
+    ],
+    "completedAt": "2026-11-17"
+  },
+  {
+    "id": "baihai-ai-workflow-prd",
+    "title": "八海雲龍排班管理｜從需求分析到 AI 工作流與 PRD",
+    "category": "product-planning",
+    "summary": "把老闆「自動排班」的想法拆成問題與目標、比較三種方案，再畫成 5 個角色的 AI 工作流泳道圖，並整理成含 10 項功能與 9 個驗收情境的 PRD。",
+    "description": "小組專案以課堂虛構品牌「八海雲龍」為對象。老闆提出的需求是：每次排班容易撞班或人力不足，臨時有人請假也很難調度，希望能自動排班、提示衝突並推薦替補。\n\n第一步，需求分析（11/18）：沒有直接開始做自動排班，而是先把原始要求拆成「問題」「目標」「候選解法」三層，用 AI 做需求品質檢查找出資訊缺口、設計訪談問題、模擬店經理等角色進行訪談，並研究既有排班工具的做法。接著寫成口述逐字稿與老闆對齊：第一階段最重要的目標是改善臨時缺人時找替補的困難，而不是整個月的班表交給 AI；衡量指標是替補確認耗時、缺班補足情況與人工聯絡人次，不設定沒有根據的改善百分比。\n\n第二步，方案決策：比較「A 人工表格管理」「B 規則式排班＋衝突提示＋替補人選推薦」「C AI 智慧自動排班」，決定第一階段採用 B：可行性高、所需資料明確，不必等待大量歷史資料，店長仍負責最後核准。C 因為沒有足夠歷史資料、也沒有證據顯示比規則式更有效，列為後續評估；「縮短 30%」只是待驗證的目標，要先測量現況。\n\n第三步，工作流泳道圖（11/19）：用 draw.io 製作。初版只有員工、AI 系統與店長 3 個角色；完成版 v4.0 擴充為 5 個角色，補上驗證碼登入與首次改碼、連續錯誤 3 次暫停 15 分鐘、忘記驗證碼由店長核對後重設、每次選擇已授權的門市、AI 辨識並拆分多筆需求、逐筆確認、儲存失敗時保留內容而不偽稱成功，以及跨門市換班由店長審核。固定規則（身分驗證、門市授權、班次有效性）交給一般程式檢查，只有理解自然語言的部分交給 AI，每個分支都有下一步。\n\n第四步，PRD v0.1：整理出 10 項第一版功能、第一版不做的範圍、使用者操作流程、AI 與資料規格、4 項成效指標草案與 9 個驗收情境，也估算約 34–60 人日的工作量。PRD 的第一版聚焦在請假、換班與可上班時間的資訊整理，替補人選推薦與自動排班列為後續評估。文件自己註明「尚未達可直接開發定版」，共列出 18 項實作前待確認事項，沒有把未決定的內容當成已確認的規格。\n\n工作方式：先確認需求再選方案，先確認流程再畫圖，最後才整理 PRD。AI 負責引導與產生草稿，確認需求、做決策與驗收仍由人負責。",
+    "badge": "小組作品・虛構品牌",
+    "notice": "本作品為課堂小組作品，我參與其中所有部分。「八海雲龍」為課堂案例的虛構品牌；訪談是 AI 角色模擬，不是真實企業的訪談證據；30% 的改善目標為待驗證的假設。這是需求與規格設計，沒有建置可執行的系統；PRD 為 v0.1，文件自己註明尚未完成與完成版 v4.0 的圖文核對，也不是正式的工程驗收。",
+    "tools": ["ChatGPT", "draw.io"],
+    "coverImage": "works/baihai-ai-workflow-prd/swimlane-final.jpg",
+    "preview": [
+      { "type": "image", "src": "works/baihai-ai-workflow-prd/alignment-script.jpg", "alt": "與老闆對齊需求的口述逐字稿，標出目標、痛點、範圍與衡量指標", "caption": "① 需求分析：與老闆對齊需求的口述逐字稿，標出目標、痛點、範圍與衡量指標" },
+      { "type": "image", "src": "works/baihai-ai-workflow-prd/option-comparison.jpg", "alt": "A、B、C 三種排班改善方案比較表與決策：選擇 B 規則式排班加替補人選推薦", "caption": "② 方案決策：A／B／C 比較，選 B，並說明為什麼第一階段不選 A、C" },
+      { "type": "image", "src": "works/baihai-ai-workflow-prd/swimlane-first.jpg", "alt": "AI 工作流泳道圖初版：員工、AI 資訊整理系統、店長三個角色，流程為輸入、擷取、檢查、補充、確認、儲存與人工審核", "caption": "③ 泳道圖初版：3 個角色，主流程已成形" },
+      { "type": "image", "src": "works/baihai-ai-workflow-prd/swimlane-final.jpg", "alt": "AI 工作流泳道圖完成版 v4.0：員工、操作介面與 AI、排班資訊整理系統、店長、外部管理資料五個角色，包含驗證、門市授權、逐筆確認與例外路徑", "caption": "④ 泳道圖完成版 v4.0：5 個角色，補上驗證、門市授權、逐筆確認與例外路徑" },
+      { "type": "image", "src": "works/baihai-ai-workflow-prd/prd-cover.jpg", "alt": "PRD v0.1 封面：文件版本、整理日期、文件狀態、文件依據與限制，以及專案概述", "caption": "⑤ PRD v0.1：開頭先寫清楚文件狀態、依據與限制" },
+      { "type": "image", "src": "works/baihai-ai-workflow-prd/prd-mvp-scope.jpg", "alt": "PRD 的第一版必做功能表 F-01 到 F-10，以及後續評估與本次不做的範圍", "caption": "⑥ 第一版範圍：10 項功能，以及後續評估與不做的事" },
+      { "type": "image", "src": "works/baihai-ai-workflow-prd/prd-open-questions.jpg", "alt": "PRD 的實作前待確認事項表 TBD-01 到 TBD-18，列出影響範圍與決定角色", "caption": "⑦ 實作前待確認事項：18 項，標明影響範圍與由誰決定" }
+    ],
+    "links": [
+      { "label": "開啟泳道圖完成版 PDF", "url": "works/baihai-ai-workflow-prd/swimlane-final.pdf" },
+      { "label": "開啟泳道圖初版 PDF", "url": "works/baihai-ai-workflow-prd/swimlane-first.pdf" }
+    ],
+    "completedAt": "2026-11-19"
   }
 ];
