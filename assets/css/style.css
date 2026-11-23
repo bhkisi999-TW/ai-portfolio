@@ -679,3 +679,11 @@ button.feature__info:hover .feature__more, button.feature__info:focus-visible .f
   .about__meta { margin-top: 8px; padding-top: 8px; }
   .about__toolsets { gap: 4px; }
 }
+
+/* ---------- 自訂滑鼠指標（assets/js/cursor.js；只有「有滑鼠」的裝置才會加上 cursor-on） ---------- */
+#cursorfx {
+  position: fixed; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0;
+  background: transparent; overflow: visible; pointer-events: none; z-index: 2147483647;
+}
+html.cursor-on, html.cursor-on *, html.cursor-on .modal::backdrop { cursor: none !important; }
+html.cursor-on.cursor-typing, html.cursor-on.cursor-typing * { cursor: text !important; }
