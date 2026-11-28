@@ -14,7 +14,7 @@
   "use strict";
 
   var CONFIG = {
-    color: "#ff7a4d",         // 寶石顏色（珊瑚橘）
+    color: "#22e0ff",         // 寶石顏色（青色）
     glow: 18,                 // 外圍光暈強度，0 = 不發光
     glowColor: "",            // 光暈顏色；空白 = 跟寶石同色，也可填 "#ffffff"
     facet: 5,                 // 切面明暗，0 = 完全平面，10 = 最立體

@@ -687,3 +687,7 @@ button.feature__info:hover .feature__more, button.feature__info:focus-visible .f
 }
 html.cursor-on, html.cursor-on *, html.cursor-on .modal::backdrop { cursor: none !important; }
 html.cursor-on.cursor-typing, html.cursor-on.cursor-typing * { cursor: text !important; }
+
+/* ---------- 「AI 工具」標籤組改用珊瑚橘（與滑鼠指標同色系；寫法與金色版本相同：50% 透明外框＋深色底） ---------- */
+.about__tools--ai li { border-color: hsla(15, 58%, 52%, .5); background: hsla(15, 18%, 16%, .5); }
+.about__toolset:has(.about__tools--ai) .about__toolset-label { color: hsl(15, 86%, 77%); }

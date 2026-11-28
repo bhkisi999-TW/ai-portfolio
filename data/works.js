@@ -260,5 +260,132 @@ window.PORTFOLIO_WORKS = [
       { "label": "開啟泳道圖初版 PDF", "url": "works/baihai-ai-workflow-prd/swimlane-first.pdf" }
     ],
     "completedAt": "2026-11-19"
+  },
+  {
+    "id": "n8n-ops-automation",
+    "title": "n8n 營運自動化與 LINE 個人 AI 助理",
+    "category": "ops-automation",
+    "summary": "課堂用 n8n 完成缺料通知、社群發文、情報蒐集、評論報告、AI 店長助理與排班系統轉換；課後再自己延伸出能雙向對話的 LINE 個人 AI 助理與每週評論趨勢分析。",
+    "description": "這件作品記錄我在 11/23 到 11/26 的 n8n 自動化學習，分成兩部分：前半是課堂練習的六條流程，後半是課後我自己延伸的 LINE 個人 AI 助理與每週評論趨勢分析。課堂以鍋貼店為情境：先在學校電腦用 Docker 在本機跑 n8n，最後把流程搬到 n8n Cloud，每個流程都依課堂講義的步驟完成並實際測試。\n\n【第一部分：課堂練習】\n\n流程一，缺料通知（11/23）：排程讀取庫存表，用 If 判斷哪些物料低於安全庫存，再與供應商電話表合併，用 Aggregate 把多筆缺料集中成一則 LINE 通知，收到通知後測試成功。這個流程只靠固定規則，不需要 AI，課堂的重點之一，就是分清楚哪些事該用規則、哪些才需要 AI。\n\n流程二，自動行銷貼文（11/24）：每月排程，由 Gemini 依今天的臺灣日期選出尚未到的節日並寫貼文，用結構化輸出把結果固定成「節日名稱」與「貼文內容」兩個欄位；再依節日名稱到 Google Drive 找圖，合併後用 Facebook Graph API 發文，圖文成功發出。\n\n流程三，餐飲趨勢情報員（11/24 起，11/25 確認完整推播成功）：用 Firecrawl 依三組關鍵字搜尋網路資訊，先由「情報篩選員」每組挑出最多 2 則，再由「總編輯」跨組選出最有價值的 1 到 3 則與一個優先行動，最後經 LINE 通知。來源事實與 AI 建議要分開，不能捏造新聞與網址。\n\n流程四，每日顧客評論報告（11/25）：用 Apify 擷取課堂指定示範店家的 Google 商家評論，以評論編號在 Data Table 去重；先逐則分類情緒與問題，再由「顧客體驗分析顧問」彙整成整體報告，沒有新評論時走獨立分支，通知「今日無新增評論」。第一次執行收到報告、重跑同一批資料收到無新增，驗證去重有效。網站不收錄評論內容。\n\n流程五，AI 店長執行助理（11/26）：LINE 訊息透過 Webhook 進入，AI Agent 依店長的指令選擇 Google 行事曆、Google 文件與網路搜尋工具，並用 Simple Memory 保留近期對話、用訊息編號找回被引用的報告；工具說明裡限制只有明確要求時才建立文件或行事曆。已在 n8n Cloud 測試 Webhook、Agent 選工具、文件、行事曆與 LINE 回覆。教材中的圖片生成工具我沒有另外測試，不列為成果。\n\n流程六，排班系統轉換（11/26 進階練習）：用 n8n AI Assistant 搭配 Browser Use，讓 AI 讀取我先前（11/13）做的 Google Apps Script 排班網頁的所有程式，先列出每個函式在做什麼、再對應成 n8n 節點，確認後才建立流程。GAS 的接收請求改成 Webhook，依動作分流到新增假單、儲存可上班時段、下載薪資 PDF 與查詢，讀寫試算表改用 Google Sheets 節點，並提供員工網頁。這個流程已發布在 n8n Cloud 並實測可運作。\n\n【第二部分：課後自主延伸】\n\n課堂的缺料通知，是 n8n 主動推播給我；個人助理要反過來：我傳訊息給它，它要判斷我想做什麼，再回覆。11/23 學完 LINE 與 n8n 的串接後，我回家自己研究，把這個概念延伸成一個 LINE 個人 AI 助理，之後陸續優化，11/26 確認聊天記憶與引用回覆測試成功。\n\n流程設計：LINE 訊息用 Webhook 接進來，先做訊息前處理（取出文字，並判斷是不是引用了某則訊息），再由 Gemini 判斷這是哪一類，用 Switch 分流到四條路。\n\n筆記：把內容寫進 Google 試算表，再回覆「已記下」。行事曆與提醒：Gemini 解析事項與時間，時間明確才建立 Google 日曆事件；像「下週開會」這種看不出日期的，就不建立，請我再說一次。新聞：先回覆「收集中」，用 Firecrawl 搜尋、Gemini 整理後推送，並把內容存起來供之後引用。聊天：AI Agent 搭配 Simple Memory 保留最近 8 則對話；當我引用某則訊息時，會用資料表找回原文再回答。\n\n實測畫面（LINE 對話截圖）：傳「明天下午三點開會」，助理回覆「已加入行事曆」；傳「下週開會」則不建立並請我再說一次；引用助理先前的回答再追問材料，助理會依被引用的內容回答。新聞功能的對話只保留我下指令與助理回覆的部分，新聞內文不放在網站上。早期版本的提醒功能還在開發中，截圖裡也看得到那個階段。\n\n每週評論趨勢分析：課堂的每日顧客評論報告只分析當天的新評論。我在同一條工作流下方另加一條每週日 22:00 的支線：讀取已處理的評論、計算本週數據，交給 Gemini 分析趨勢，再組合成週報訊息，11/26 測試成功。這裡只呈現流程圖，不收錄完整設定。\n\n整理方式：流程分成可以展開、收合的區塊（訊息前處理、分流判斷、筆記、行事曆、新聞、聊天），先看整體架構，再看每一區的細節；分區與加說明的做法，來自課堂進階練習的便利貼技巧。\n\n這一週學到的：固定規則用 If，需要理解語意才用 AI；AI 的輸出要用結構化欄位固定格式，下一個節點才取得到值；工作流每次重跑都不會記得上一次，要用資料表保存紀錄去重；本機搬到雲端要重新授權、重建資料表；AI 產生的流程要自己逐節點驗證，不能只看圖。",
+    "badge": "課堂練習＋課後延伸",
+    "notice": "課堂部分依課堂講義的步驟完成，不是我獨立設計，老師的提示詞原文不放在網站上；評論來源是課堂指定的示範店家，不收錄評論內容。課後延伸的個人助理與每週趨勢分析，是我學完課堂後自己研究並測試的版本，不是正式上線的服務；LINE 對話為本人測試帳號的截圖，新聞內容已裁掉；Gateway 原始碼與完整流程設定未收錄，只呈現流程圖與測試畫面。圖片不含任何金鑰或授權資訊。",
+    "tools": [
+      "n8n",
+      "Docker",
+      "Gemini",
+      "LINE OA",
+      "Google Sheets",
+      "Google Calendar",
+      "Firecrawl",
+      "Apify",
+      "Facebook Graph API"
+    ],
+    "coverImage": "works/n8n-ops-automation/cover.png",
+    "preview": [
+      {
+        "type": "image",
+        "src": "works/n8n-ops-automation/stock-alert-flow.png",
+        "alt": "缺料通知流程：排程觸發，讀取庫存與供應商電話兩張表，If 判斷低於安全庫存，Merge 合併，Aggregate 彙整，HTTP Request 發送 LINE 通知",
+        "caption": "【課堂】① 缺料通知（11/23）：排程讀庫存、If 判斷、Merge 補上供應商電話、Aggregate 彙整成一則 LINE 通知；全程固定規則，不用 AI"
+      },
+      {
+        "type": "image",
+        "src": "works/n8n-ops-automation/facebook-post-flow.png",
+        "alt": "自動行銷貼文流程：排程、Basic LLM Chain 搭配 Gemini 與結構化輸出、Edit Fields、Google Drive 搜尋與下載圖片、Merge、Facebook Graph API",
+        "caption": "【課堂】② 自動行銷貼文（11/24）：Gemini 寫貼文並固定輸出欄位，Drive 找圖後合併，用 Facebook Graph API 發文"
+      },
+      {
+        "type": "image",
+        "src": "works/n8n-ops-automation/intel-agent-flow.png",
+        "alt": "餐飲趨勢情報員流程：排程、整理三組檢索詞、Firecrawl 搜尋、情報篩選員、Aggregate、總編輯、Edit Fields、LINE 通知、寫入報告",
+        "caption": "【課堂】③ 餐飲趨勢情報員（11/24～11/25）：Firecrawl 搜尋，情報篩選員與總編輯兩層 AI 分析，LINE 通知並寫入報告"
+      },
+      {
+        "type": "image",
+        "src": "works/n8n-ops-automation/review-report-flow.png",
+        "alt": "每日顧客評論報告流程：排程、Apify 擷取評論、Data Table 去重、單則評論分析、整體顧客體驗分析、LINE 通知，以及沒有新評論的獨立分支",
+        "caption": "【課堂】④ 每日顧客評論報告（11/25）：Apify 擷取、Data Table 去重、單則與整體兩階段分析，沒有新評論走獨立分支"
+      },
+      {
+        "type": "image",
+        "src": "works/n8n-ops-automation/store-manager-agent.png",
+        "alt": "AI 店長執行助理流程：Webhook、Edit Fields、查詢資料表、AI Agent 連接 Gemini、記憶、行事曆、文件、搜尋等工具，再由 If 分成含圖與純文字的 LINE 回覆",
+        "caption": "【課堂】⑤ AI 店長執行助理（11/26）：LINE Webhook 進入，AI Agent 依指令選擇行事曆、文件與搜尋工具，搭配記憶與引用查詢"
+      },
+      {
+        "type": "image",
+        "src": "works/n8n-ops-automation/scheduling-overview.png",
+        "alt": "排班系統 n8n 工作流總覽：提供員工網頁、讀取排班資料並分流、新增假單、儲存可上班時段、產生薪資 PDF 等區塊",
+        "caption": "【課堂】⑥ 排班系統轉換總覽（11/26 進階練習）：把 GAS 排班網頁轉成 n8n 工作流，依動作分成多個區塊"
+      },
+      {
+        "type": "image",
+        "src": "works/n8n-ops-automation/scheduling-dispatch.png",
+        "alt": "排班系統的入口：接收 API 請求，讀取員工主檔、排班設定、排班表、休假申請四張表，整理請求後依動作分流",
+        "caption": "【課堂】⑦ 排班系統：接收請求並讀取員工、設定、排班、休假四張表，再依動作分流"
+      },
+      {
+        "type": "image",
+        "src": "works/n8n-ops-automation/scheduling-payroll-pdf.png",
+        "alt": "排班系統的產生薪資 PDF 區塊：讀取薪資明細、產生薪資單內容、判斷是否找到資料、上傳暫存檔、轉成 Google 文件、匯出 PDF、刪除暫存檔、回傳 PDF",
+        "caption": "【課堂】⑧ 排班系統：產生薪資 PDF，從讀取明細、轉檔到匯出並回傳，最後清除暫存檔"
+      },
+      {
+        "type": "image",
+        "src": "works/n8n-ops-automation/scheduling-employee-page.png",
+        "alt": "排班系統的提供員工網頁區塊：員工打開網頁，下載網頁程式碼，組合網頁並接上 n8n，回傳網頁",
+        "caption": "【課堂】⑨ 排班系統：提供員工網頁，下載網頁程式、接上 n8n 後回傳給員工"
+      },
+      {
+        "type": "image",
+        "src": "works/n8n-ops-automation/overview-collapsed.png",
+        "alt": "LINE 個人 AI 助理收合總覽：Webhook 接收訊息，經訊息前處理與分流判斷，分到筆記、行事曆、新聞、聊天四個區塊，另有查引用內容支線",
+        "caption": "【課後延伸】⑩ 整體架構（區塊收合）：訊息進來，前處理、分流判斷，再分到筆記、行事曆、新聞、聊天"
+      },
+      {
+        "type": "image",
+        "src": "works/n8n-ops-automation/preprocess-routing.png",
+        "alt": "訊息前處理區塊（Edit Fields、判斷是否有引用訊息）與分流判斷區塊（Gemini 判斷類型後以 Switch 分流到筆記、行事曆、新聞、聊天）",
+        "caption": "【課後延伸】⑪ 前處理與分流：取出文字與引用資訊，由 Gemini 判斷類型，Switch 分流"
+      },
+      {
+        "type": "image",
+        "src": "works/n8n-ops-automation/notes-calendar.png",
+        "alt": "筆記區塊：Append row in sheet 後回覆 LINE；行事曆區塊：Gemini 解析事項與時間，If 判斷後建立 Google 行事曆事件並回覆，或回覆提示而不建立",
+        "caption": "【課後延伸】⑫ 筆記與行事曆：筆記寫入試算表；行事曆時間明確才建立事件，不明確就回覆提示"
+      },
+      {
+        "type": "image",
+        "src": "works/n8n-ops-automation/news-chat.png",
+        "alt": "新聞區塊：先回覆收集中、組檢索詞、Firecrawl 搜尋、合併結果、Gemini 整理、LINE 推送、儲存新聞內容；聊天區塊：聊天 AI Agent 連接 Gemini 模型與聊天記憶，回覆後儲存",
+        "caption": "【課後延伸】⑬ 新聞與聊天：新聞先回覆再搜尋整理；聊天用 AI Agent 加記憶，回覆後存進資料表"
+      },
+      {
+        "type": "image",
+        "src": "works/n8n-ops-automation/line-test-notes-calendar-wide.jpg",
+        "alt": "LINE 對話截圖，左右並排：左邊是早期版本，筆記回覆已記下，但提醒與行事曆回覆功能還在開發中；右邊是後來版本，傳明天下午三點開會會加入行事曆，傳下週開會因看不出明確日期而不建立",
+        "caption": "【課後延伸】⑭ LINE 實測（11/24）：左為早期版本，提醒與行事曆還在開發中；右為後來版本，時間明確就加入行事曆，「下週開會」不明確就不建立"
+      },
+      {
+        "type": "image",
+        "src": "works/n8n-ops-automation/line-test-news.jpg",
+        "alt": "LINE 對話截圖：傳新聞，助理回覆收到並說明約一分鐘內傳送今日重點新聞；新聞內文已裁掉",
+        "caption": "【課後延伸】⑮ LINE 實測（11/25）：傳「新聞」，助理先回覆「收集中」（新聞內文已裁掉）"
+      },
+      {
+        "type": "image",
+        "src": "works/n8n-ops-automation/line-test-chat-quote-wide.jpg",
+        "alt": "LINE 對話截圖，左右並排：左邊請助理推薦三種晚餐，再追問第二種怎麼做，助理接續上下文回答；右邊引用助理先前的回答再問有哪些材料，助理根據被引用的內容回答",
+        "caption": "【課後延伸】⑯ LINE 實測（11/26）：左為接續上下文的聊天；右為引用助理先前的回答再追問，助理依被引用的內容回答"
+      },
+      {
+        "type": "image",
+        "src": "works/n8n-ops-automation/weekly-trend-flow.png",
+        "alt": "每週評論趨勢分析流程：每週日 22:00 觸發，讀取已處理評論，計算本週數據，交給 Gemini 做每週評論趨勢分析，組合週報訊息",
+        "caption": "【課後延伸】⑰ 每週評論趨勢分析：每週日 22:00 讀取已處理評論、計算本週數據，Gemini 分析趨勢，組合週報訊息"
+      }
+    ],
+    "links": [],
+    "completedAt": "2026-11-23 ~ 2026-11-26"
   }
 ];

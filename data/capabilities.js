@@ -144,11 +144,13 @@ window.PORTFOLIO_CAPABILITIES = [
     "points": [
       "用 Google Opal 串接文案生成、圖片指令與出圖的多步驟工作流",
       "用 Make 串連 Google 試算表、Facebook 粉專與 Gmail，自動發文並回寫狀態",
-      "用 VBA 一鍵產出報表，並用 Apps Script 觸發器每晚自動寄送缺料通知"
+      "用 VBA 一鍵產出報表，並用 Apps Script 觸發器每晚自動寄送缺料通知",
+      "用 n8n 串接 LINE、Google 試算表與 Gemini，做出缺料通知、自動發文與每日評論報告"
     ],
     "evidence": [
       { "work": "ai-social-auto-post", "note": "社群貼文自動發布" },
-      { "work": "goutie-cloud-automation", "note": "VBA 巨集與缺料通知" }
+      { "work": "goutie-cloud-automation", "note": "VBA 巨集與缺料通知" },
+      { "work": "n8n-ops-automation", "note": "n8n 營運自動化與 LINE 個人助理" }
     ]
   },
   {
@@ -207,6 +209,20 @@ window.PORTFOLIO_CAPABILITIES = [
     ],
     "evidence": [
       { "work": "baihai-ai-workflow-prd", "note": "泳道圖與 PRD v0.1" }
+    ]
+  },
+  {
+    "id": "agent-integration",
+    "icon": "spark",
+    "title": "AI Agent 與跨服務整合",
+    "summary": "用 AI Agent 把 LINE、試算表、行事曆與搜尋串在一起，依指令自動分流處理。",
+    "points": [
+      "訊息進來後由 Gemini 判斷類型，分流到筆記、行事曆、新聞與聊天",
+      "AI Agent 搭配記憶保留最近 8 則對話，並能依被引用的訊息回答",
+      "時間不明確時不建立行事曆，請使用者再說一次"
+    ],
+    "evidence": [
+      { "work": "n8n-ops-automation", "note": "AI 店長助理與 LINE 個人助理" }
     ]
   }
 ];
