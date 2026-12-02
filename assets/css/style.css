@@ -715,3 +715,71 @@ html.cursor-on.cursor-typing, html.cursor-on.cursor-typing * { cursor: text !imp
 /* ---------- 自我介紹卡：閃電邊框（由 assets/js/bolt.js 繪製） ---------- */
 .hero__inner--about { position: relative; }
 .about-bolt { position: absolute; z-index: 3; pointer-events: none; }
+
+/* ---------- 導覽列按鈕：細框＋圖示，讓人一眼看出可以點；目前所在區塊會亮起 ---------- */
+.topbar__nav { gap: 10px; }
+.topbar__nav a:not([hidden]), .logo {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 13px;
+  border: 1px solid var(--line-strong); border-radius: var(--radius); background: rgba(140, 200, 225, .05);
+  color: var(--text); white-space: nowrap; transition: color .2s, border-color .2s, background .2s, box-shadow .2s;
+}
+.topbar__nav a::after { content: none; }
+.topbar__icon { width: 17px; height: 17px; flex: none; color: var(--teal); }
+.topbar__icon path { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.logo__home { display: none; }
+.topbar__nav a[aria-current] { border-color: var(--teal); color: var(--teal); box-shadow: inset 0 -2px var(--teal); }
+@media (hover: hover) {
+  .topbar__nav a:hover, .logo:hover { border-color: var(--teal); color: var(--teal); background: rgba(129, 216, 208, .1); box-shadow: 0 0 16px rgba(129, 216, 208, .2); }
+  .topbar__nav a[aria-current]:hover { box-shadow: inset 0 -2px var(--teal), 0 0 16px rgba(129, 216, 208, .2); }
+}
+@media (max-width: 720px) {
+  .topbar__inner { gap: 8px; }
+  .topbar__nav { gap: 8px; }
+  .topbar__nav a:not([hidden]) { padding: 0 11px; }
+  .topbar__nav .topbar__icon, .logo__text { display: none; }
+  .logo { padding: 0 12px; }
+  .logo__home { display: inline; font-size: 14.5px; }
+}
+
+/* ---------- 按壓回饋（由 assets/js/press.js 控制） ---------- */
+.topbar__nav a, .logo, .btn, .chip, .evidence, .modal__close, .card, .cap-btn { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.is-pressed { filter: brightness(1.22); }
+.card.is-pressed, .cap-btn.is-pressed { filter: brightness(1.1); }
+.topbar__nav a.is-pressed, .logo.is-pressed { border-color: var(--teal); color: var(--teal); }
+.press-fx { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 2; }
+.press-fx--hit::before { content: ""; position: absolute; inset: -10px; }
+.is-pressed > .press-fx--hit { pointer-events: auto; }
+.press-fx__clip { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none; }
+.press-fx__wave { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,.1) 0%, rgba(129,216,208,.3) 55%, rgba(190,255,248,.75) 66%, transparent 71%); }
+.btn--primary .press-fx__wave, .chip[aria-pressed="true"] .press-fx__wave { background: radial-gradient(circle, rgba(255,255,255,.25) 0%, rgba(255,255,255,.4) 55%, rgba(255,255,255,.85) 66%, transparent 71%); }
+
+/* ---------- 視圖轉場（View Transition）：卡片封面 ↔ 作品詳情大圖 ---------- */
+/* 轉場期間關掉詳情視窗原本的淡入上滑，避免兩種動畫疊在一起 */
+html.vt-run .modal[open] { animation: none; }
+/* 圖片：前後速度平均一點，看得出「從卡片飛過去」 */
+::view-transition-group(work-shot) {
+  animation-duration: .45s;
+  animation-timing-function: cubic-bezier(.45, 0, .2, 1);
+}
+/* 封面（裁切）與大圖（完整）比例不同：兩張都填滿框，交叉淡化 */
+::view-transition-old(work-shot),
+::view-transition-new(work-shot) {
+  height: 100%;
+  object-fit: cover;
+  animation-duration: .45s;
+}
+/* 其餘畫面：圖片先飛，詳情內容稍後淡入；舊畫面慢慢淡出 */
+::view-transition-old(root) { animation-duration: .45s; }
+::view-transition-new(root) { animation-duration: .3s; animation-delay: .15s; animation-fill-mode: both; }
+@media (max-width: 720px) {
+  ::view-transition-group(work-shot),
+  ::view-transition-old(work-shot),
+  ::view-transition-new(work-shot),
+  ::view-transition-old(root) { animation-duration: .4s; }
+  ::view-transition-new(root) { animation-duration: .26s; animation-delay: .14s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) { animation: none !important; }
+}

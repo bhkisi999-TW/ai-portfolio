@@ -535,26 +535,110 @@
 
     state.opener = opener || null;
     var modal = $("#modal");
-    modal.showModal();
-    $(".modal__panel", modal).scrollTop = 0;
-    document.body.style.overflow = "hidden";
+    var autoplay = !!(opts && opts.autoplay);
 
-    // 從首頁播放鍵開啟：直接播放（在點擊事件中呼叫，手機也允許有聲播放）
-    var v = opts && opts.autoplay ? $("video", body) : null;
-    if (v) {
-      v.focus();
-      var p = v.play();
-      if (p && p.catch) p.catch(function () { /* 瀏覽器不允許自動播放時，保留播放控制讓使用者按播放 */ });
-    } else {
-      $("#modal-close").focus();
+    function show() {
+      modal.showModal();
+      $(".modal__panel", modal).scrollTop = 0;
+      document.body.style.overflow = "hidden";
+
+      // 從首頁播放鍵開啟：直接播放（在點擊事件中呼叫，手機也允許有聲播放）
+      var v = autoplay ? $("video", body) : null;
+      if (v) {
+        v.focus();
+        var p = v.play();
+        if (p && p.catch) p.catch(function () { /* 瀏覽器不允許自動播放時，保留播放控制讓使用者按播放 */ });
+      } else {
+        $("#modal-close").focus();
+      }
     }
+
+    // 視圖轉場：卡片封面 → 詳情大圖（影片自動播放時直接開啟，避免錯過播放時機）
+    var from = autoplay ? null : shotOf(opener);
+    var to = $(".preview__frame-img", body);
+    if (!from || !to || !canTransition()) { show(); return; }
+    state.shot = { from: from, to: to };
+    runTransition(from, to, function () {
+      show();
+      var img = $("img", to);
+      // 等詳情大圖解碼好再拍「新畫面」，最多等 0.25 秒
+      if (img && img.decode) {
+        return Promise.race([img.decode().catch(function () {}),
+                             new Promise(function (r) { setTimeout(r, 250); })]);
+      }
+    });
+  }
+
+  /* ---------- 視圖轉場（View Transition） ----------
+   * 支援 document.startViewTransition 的瀏覽器：同一張圖從卡片位置移動放大到詳情；關閉時反向縮回。
+   * 不支援、或使用者開啟「減少動態效果」：直接開關（開啟時保留原本的淡入）。
+   * 轉場名稱只會同時掛在一個元素上（work-shot），結束後立即移除，確保唯一。 */
+  var SHOT = "work-shot";
+
+  function canTransition() {
+    return typeof document.startViewTransition === "function" &&
+      !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }
+
+  // 取得卡片上的封面框；必須在畫面內看得到，才有「從原位飛出／飛回」的意義
+  function shotOf(node) {
+    if (!node || !node.querySelector) return null;
+    var m = node.matches && node.matches(".feature__media") ? node : node.querySelector(".card__media, .feature__media");
+    if (!m || !document.contains(m) || !$("img", m)) return null;
+    var r = m.getBoundingClientRect();
+    if (r.width < 2 || r.bottom <= 0 || r.top >= window.innerHeight) return null;
+    return m;
+  }
+
+  function runTransition(oldEl, newEl, update) {
+    var root = document.documentElement;
+    oldEl.style.viewTransitionName = SHOT;
+    root.classList.add("vt-run");
+    var t;
+    try {
+      t = document.startViewTransition(function () {
+        oldEl.style.viewTransitionName = "";
+        var r = update();
+        newEl.style.viewTransitionName = SHOT;
+        return r;
+      });
+    } catch (e) {
+      oldEl.style.viewTransitionName = "";
+      root.classList.remove("vt-run");
+      update();
+      return;
+    }
+    var done = function () {
+      newEl.style.viewTransitionName = "";
+      oldEl.style.viewTransitionName = "";
+      root.classList.remove("vt-run");
+    };
+    t.finished.then(done, done);
+  }
+
+  // 關閉作品詳情：有轉場就讓大圖縮回原本的卡片，否則直接關閉
+  function closeModal() {
+    var modal = $("#modal");
+    if (!modal.open) return;
+    var s = state.shot;
+    state.shot = null;
+    var back = s && document.contains(s.to) ? shotOf(s.from && (s.from.closest(".card, .feature") || s.from)) : null;
+    if (!back || !canTransition() || !isVisible(s.to)) { modal.close(); return; }
+    runTransition(s.to, back, function () { modal.close(); });
+  }
+
+  function isVisible(node) {
+    var r = node.getBoundingClientRect();
+    return r.width > 2 && r.bottom > 0 && r.top < window.innerHeight;
   }
 
   function setupModal() {
     var modal = $("#modal");
-    $("#modal-close").addEventListener("click", function () { modal.close(); });
+    $("#modal-close").addEventListener("click", closeModal);
     // 點擊背景關閉
-    modal.addEventListener("click", function (e) { if (e.target === modal) modal.close(); });
+    modal.addEventListener("click", function (e) { if (e.target === modal) closeModal(); });
+    // Esc 關閉也走同一個轉場
+    modal.addEventListener("cancel", function (e) { e.preventDefault(); closeModal(); });
     modal.addEventListener("close", function () {
       document.body.style.overflow = "";
       $("#modal-body").querySelectorAll("video, audio").forEach(function (v) { v.pause(); });
