@@ -387,5 +387,53 @@ window.PORTFOLIO_WORKS = [
     ],
     "links": [],
     "completedAt": "2026-11-23 ~ 2026-11-26"
+  },
+  {
+    "id": "potstickers-ai-coding-site",
+    "title": "一煎鍾情｜用 AI Coding 做出的鍋貼店展示網站與訂單串接",
+    "category": "product-demo",
+    "summary": "AI Coding 第一課：用 ChatGPT 與 Codex 做出虛構品牌的鍋貼店展示網站，發布在 GitHub Pages，可加入手機主畫面（PWA），測試訂單會寫入 Google 試算表。",
+    "description": "這是 11/27 AI Coding 第一課（vibe coding）的作品：用自然語言請 AI 寫網站，再不斷提出修改要求。我用 ChatGPT 依老師的網站規格生成初版，再用 Codex 連接 GitHub 專案修改，做出虛構品牌「一煎鍾情」的鍋貼店展示網站，發布在 GitHub Pages。\n\n網站有品牌故事、菜單、購物車、冷凍禮盒、預約、門市與 FAQ。首頁用 Canvas 與 CSS 做出聚光燈、粒子，以及用鍋貼照片填滿的大字「煎」；店面、品牌數據與產品規格都標示為展示內容，網站裡的照片是我與 AI 生成的示意素材。\n\n訂單串接：購物車與結帳表單 → Google Apps Script 網頁應用程式 → Google 試算表 → 回傳結果顯示在網站上。後端會接收訂單、檢查格式、用商品主檔重新計算金額，再寫進「訂單」「訂單明細」「商品」三個分頁。我測試過，訂單能寫入試算表；價格重算、防止重複送單等是程式碼裡的設計，我沒有逐項測試。\n\nPWA：網站可以加入手機主畫面，像 App 一樣打開，我測試過加入主畫面成功。不過可以加入主畫面，不等於能離線下單，送出訂單仍然需要連線。\n\n這堂課學到：前端顯示「訂單已建立」不等於後端真的收到，要在試算表看到對應的訂單才算數；程式碼、版本保存（GitHub）與公開網站是三件事，合併之後還要等 Pages 部署完成；Google Apps Script 搭配試算表適合展示，正式營運要考慮配額、同時寫入與備份。\n\n網站在 11/27 課堂之後仍持續修改，這裡呈現的是目前的樣子。",
+    "badge": "課堂練習・虛構品牌",
+    "notice": "虛構品牌展示作品：店面、品牌數據、產品規格與地圖都是示意，網站不收款，也不是真實營業的店；訂單只會寫入示範用的試算表，請不要填真實個資。網站初版依老師的網站規格生成；照片為我與 AI 生成的示意素材。",
+    "tools": [
+      "ChatGPT",
+      "Codex",
+      "GitHub Pages",
+      "Google Apps Script",
+      "Google Sheets"
+    ],
+    "coverImage": "works/potstickers-ai-coding-site/home-hero.jpg",
+    "preview": [
+      {
+        "type": "image",
+        "src": "works/potstickers-ai-coding-site/home-hero.jpg",
+        "alt": "一煎鍾情網站首頁：深色夜景背景，聚光燈與粒子，用鍋貼照片填滿的大字「煎」，以及線上點餐與探索門市按鈕",
+        "caption": "① 首頁：用 Canvas 與 CSS 做出聚光燈、粒子，以及用鍋貼照片填滿的大字「煎」"
+      },
+      {
+        "type": "image",
+        "src": "works/potstickers-ai-coding-site/menu.jpg",
+        "alt": "一煎鍾情網站的菜單區：招牌鍋貼、精選水餃、湯品與飲料、經典小菜四個分類，商品卡片有照片、價格與加入購物車按鈕",
+        "caption": "② 菜單：分類切換與商品卡片，每項都可以加入購物車"
+      },
+      {
+        "type": "image",
+        "src": "works/potstickers-ai-coding-site/stores.jpg",
+        "alt": "一煎鍾情網站的門市區：台北旗艦店與信義概念店，顯示示範地址、營業時間、外送平台與地圖示意",
+        "caption": "③ 門市：示範門市、營業時間與地圖示意，頁面標明並非真實店址"
+      }
+    ],
+    "links": [
+      {
+        "label": "開啟網站（GitHub Pages）",
+        "url": "https://bhkisi999-tw.github.io/Potstickers/"
+      },
+      {
+        "label": "查看原始碼（GitHub）",
+        "url": "https://github.com/bhkisi999-TW/Potstickers"
+      }
+    ],
+    "completedAt": "2026-11-27"
   }
 ];

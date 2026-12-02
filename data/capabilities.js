@@ -224,6 +224,20 @@ window.PORTFOLIO_CAPABILITIES = [
     "evidence": [
       { "work": "n8n-ops-automation", "note": "AI 店長助理與 LINE 個人助理" }
     ]
+  },
+  {
+    "id": "ai-coding-deploy",
+    "icon": "cloud",
+    "title": "AI 協作開發與網站部署",
+    "summary": "用自然語言請 AI 寫出網站，發布到網路上，並串接資料保存。",
+    "points": [
+      "用 ChatGPT 生成網站初版，再用 Codex 連接 GitHub 專案持續修改",
+      "用 GitHub Pages 發布成公開網址，並做成可加入手機主畫面的 PWA",
+      "購物車結帳經 Google Apps Script 寫入試算表，並在試算表核對訂單真的寫入"
+    ],
+    "evidence": [
+      { "work": "potstickers-ai-coding-site", "note": "一煎鍾情展示網站" }
+    ]
   }
 ];
 
