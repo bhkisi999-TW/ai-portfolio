@@ -231,12 +231,14 @@ window.PORTFOLIO_CAPABILITIES = [
     "title": "AI 協作開發與網站部署",
     "summary": "用自然語言請 AI 寫出網站，發布到網路上，並串接資料保存。",
     "points": [
-      "用 ChatGPT 生成網站初版，再用 Codex 連接 GitHub 專案持續修改",
+      "用 Claude Code 依老師規格生成初版，再重新設計視覺與 UI/UX、串接訂單；圖片用 ChatGPT 生成",
       "用 GitHub Pages 發布成公開網址，並做成可加入手機主畫面的 PWA",
-      "購物車結帳經 Google Apps Script 寫入試算表，並在試算表核對訂單真的寫入"
+      "購物車結帳經 Google Apps Script 寫入試算表，並在試算表核對訂單真的寫入",
+      "用 Git 版本、自動檢查與 Diff 驗收 AI 的修改，並把訂單改接到 Supabase 資料庫"
     ],
     "evidence": [
-      { "work": "potstickers-ai-coding-site", "note": "一煎鍾情展示網站" }
+      { "work": "potstickers-ai-coding-site", "note": "一煎鍾情展示網站" },
+      { "work": "ai-coding-git-supabase-skill", "note": "Git、Supabase 與 Skill" }
     ]
   }
 ];

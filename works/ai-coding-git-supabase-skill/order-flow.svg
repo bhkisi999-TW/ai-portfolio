@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" font-family="'PingFang TC','Noto Sans TC','Microsoft JhengHei',system-ui,sans-serif">
+<rect width="1200" height="750" fill="#0a111d"/>
+<g stroke="rgba(140,205,225,.07)" stroke-width="1"><path d="M0 0V750"/><path d="M48 0V750"/><path d="M96 0V750"/><path d="M144 0V750"/><path d="M192 0V750"/><path d="M240 0V750"/><path d="M288 0V750"/><path d="M336 0V750"/><path d="M384 0V750"/><path d="M432 0V750"/><path d="M480 0V750"/><path d="M528 0V750"/><path d="M576 0V750"/><path d="M624 0V750"/><path d="M672 0V750"/><path d="M720 0V750"/><path d="M768 0V750"/><path d="M816 0V750"/><path d="M864 0V750"/><path d="M912 0V750"/><path d="M960 0V750"/><path d="M1008 0V750"/><path d="M1056 0V750"/><path d="M1104 0V750"/><path d="M1152 0V750"/><path d="M0 0H1200"/><path d="M0 48H1200"/><path d="M0 96H1200"/><path d="M0 144H1200"/><path d="M0 192H1200"/><path d="M0 240H1200"/><path d="M0 288H1200"/><path d="M0 336H1200"/><path d="M0 384H1200"/><path d="M0 432H1200"/><path d="M0 480H1200"/><path d="M0 528H1200"/><path d="M0 576H1200"/><path d="M0 624H1200"/><path d="M0 672H1200"/><path d="M0 720H1200"/></g>
+<text x="60" y="78" font-size="38" font-weight="700" fill="#ffffff">訂單怎麼從網站走到資料庫</text>
+<text x="60" y="118" font-size="22" fill="#81d8d0">12/02　AI Coding 第三課：把訂單改接到 Supabase</text>
+<rect x="60" y="250" width="260" height="150" rx="8" fill="rgba(244,208,143,.12)" stroke="#f4d08f" stroke-width="2.5"/>
+<text x="190.0" y="319.0" text-anchor="middle" font-size="26" font-weight="700" fill="#fff">客人的網站</text>
+<text x="190.0" y="347.0" text-anchor="middle" font-size="19" fill="#c3d2dc">購物車、訂單查詢</text>
+<text x="190.0" y="373.0" text-anchor="middle" font-size="19" fill="#c3d2dc">只送商品與數量</text>
+<rect x="470" y="190" width="260" height="120" rx="8" fill="rgba(129,216,208,.12)" stroke="#81d8d0" stroke-width="2.5"/>
+<text x="600.0" y="244.0" text-anchor="middle" font-size="26" font-weight="700" fill="#fff">create-order</text>
+<text x="600.0" y="272.0" text-anchor="middle" font-size="19" fill="#c3d2dc">建立訂單</text>
+<rect x="470" y="430" width="260" height="120" rx="8" fill="rgba(129,216,208,.12)" stroke="#81d8d0" stroke-width="2.5"/>
+<text x="600.0" y="484.0" text-anchor="middle" font-size="26" font-weight="700" fill="#fff">get-order</text>
+<text x="600.0" y="512.0" text-anchor="middle" font-size="19" fill="#c3d2dc">查詢訂單</text>
+<rect x="880" y="230" width="260" height="230" rx="8" fill="rgba(255,177,153,.12)" stroke="#ffb199" stroke-width="2.5"/>
+<text x="1010.0" y="339.0" text-anchor="middle" font-size="26" font-weight="700" fill="#fff">Supabase 資料庫</text>
+<text x="1010.0" y="367.0" text-anchor="middle" font-size="19" fill="#c3d2dc">orders　訂單</text>
+<text x="1010.0" y="393.0" text-anchor="middle" font-size="19" fill="#c3d2dc">order_items　明細</text>
+<text x="1010.0" y="419.0" text-anchor="middle" font-size="19" fill="#c3d2dc">stores　門市</text>
+<text x="1010.0" y="445.0" text-anchor="middle" font-size="19" fill="#c3d2dc">products　商品</text>
+<path d="M320 300L468 250" stroke="#81d8d0" stroke-width="3" fill="none"/>
+<path d="M468 250L458.0 259.8L454.1 248.3z" fill="#81d8d0"/>
+<path d="M730 250L878 320" stroke="#81d8d0" stroke-width="3" fill="none"/>
+<path d="M878 320L864.0 320.1L869.2 309.1z" fill="#81d8d0"/>
+<path d="M320 360L468 480" stroke="#81d8d0" stroke-width="3" fill="none"/>
+<path d="M468 480L454.4 476.8L462.0 467.3z" fill="#81d8d0"/>
+<path d="M878 380L732 490" stroke="#81d8d0" stroke-width="3" fill="none"/>
+<path d="M732 490L738.4 477.6L745.7 487.3z" fill="#81d8d0"/>
+<text x="330" y="232" font-size="20" fill="#9fb4c2">送出訂單</text><text x="745" y="205" font-size="20" fill="#9fb4c2">金額與編號</text><text x="745" y="231" font-size="20" fill="#9fb4c2">由後端決定</text><text x="180" y="470" font-size="20" fill="#9fb4c2">輸入訂單編號</text><text x="745" y="585" font-size="20" fill="#9fb4c2">只回傳品項、金額、狀態</text><text x="60" y="640" font-size="24" fill="#e8f1f6">網站不自己決定價格，也不碰資料表；機密金鑰只放在後端。</text><text x="60" y="682" font-size="20" fill="#8ea3b1">客人用訂單編號查詢：已收到、製作中、可取餐、已完成。</text></svg>

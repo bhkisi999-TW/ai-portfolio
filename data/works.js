@@ -392,13 +392,13 @@ window.PORTFOLIO_WORKS = [
     "id": "potstickers-ai-coding-site",
     "title": "一煎鍾情｜用 AI Coding 做出的鍋貼店展示網站與訂單串接",
     "category": "product-demo",
-    "summary": "AI Coding 第一課：用 ChatGPT 與 Codex 做出虛構品牌的鍋貼店展示網站，發布在 GitHub Pages，可加入手機主畫面（PWA），測試訂單會寫入 Google 試算表。",
-    "description": "這是 11/27 AI Coding 第一課（vibe coding）的作品：用自然語言請 AI 寫網站，再不斷提出修改要求。我用 ChatGPT 依老師的網站規格生成初版，再用 Codex 連接 GitHub 專案修改，做出虛構品牌「一煎鍾情」的鍋貼店展示網站，發布在 GitHub Pages。\n\n網站有品牌故事、菜單、購物車、冷凍禮盒、預約、門市與 FAQ。首頁用 Canvas 與 CSS 做出聚光燈、粒子，以及用鍋貼照片填滿的大字「煎」；店面、品牌數據與產品規格都標示為展示內容，網站裡的照片是我與 AI 生成的示意素材。\n\n訂單串接：購物車與結帳表單 → Google Apps Script 網頁應用程式 → Google 試算表 → 回傳結果顯示在網站上。後端會接收訂單、檢查格式、用商品主檔重新計算金額，再寫進「訂單」「訂單明細」「商品」三個分頁。我測試過，訂單能寫入試算表；價格重算、防止重複送單等是程式碼裡的設計，我沒有逐項測試。\n\nPWA：網站可以加入手機主畫面，像 App 一樣打開，我測試過加入主畫面成功。不過可以加入主畫面，不等於能離線下單，送出訂單仍然需要連線。\n\n這堂課學到：前端顯示「訂單已建立」不等於後端真的收到，要在試算表看到對應的訂單才算數；程式碼、版本保存（GitHub）與公開網站是三件事，合併之後還要等 Pages 部署完成；Google Apps Script 搭配試算表適合展示，正式營運要考慮配額、同時寫入與備份。\n\n網站在 11/27 課堂之後仍持續修改，這裡呈現的是目前的樣子。",
+    "summary": "AI Coding 第一課：用 Claude Code 與 ChatGPT 做出虛構品牌的鍋貼店展示網站，發布在 GitHub Pages，可加入手機主畫面（PWA），測試訂單會寫入 Google 試算表。",
+    "description": "這是 11/27 AI Coding 第一課（vibe coding）的作品：用自然語言請 AI 寫網站，再不斷提出修改要求。網站初版依老師的網站規格，用 Claude Code 生成；之後我用 Claude Code 重新設計網頁的視覺與 UI/UX，並串接訂單，網站裡的照片與 PWA 圖示則用 ChatGPT 生成。成品是虛構品牌「一煎鍾情」的鍋貼店展示網站，發布在 GitHub Pages。\n\n網站有品牌故事、菜單、購物車、冷凍禮盒、預約、門市與 FAQ。首頁有聚光燈、粒子，以及用鍋貼照片填滿的大字「煎」的動態效果；店面、品牌數據與產品規格都標示為展示內容，網站裡的照片與 PWA 圖示都是示意素材，由我用 ChatGPT 生成。\n\n訂單串接：購物車與結帳表單 → Google Apps Script 網頁應用程式 → Google 試算表 → 回傳結果顯示在網站上。後端會接收訂單、檢查格式、用商品主檔重新計算金額，再寫進「訂單」「訂單明細」「商品」三個分頁。我測試過，訂單能寫入試算表；價格重算、防止重複送單等是程式碼裡的設計，我沒有逐項測試。\n\nPWA：網站可以加入手機主畫面，像 App 一樣打開，我測試過加入主畫面成功。不過可以加入主畫面，不等於能離線下單，送出訂單仍然需要連線。\n\n這堂課學到：前端顯示「訂單已建立」不等於後端真的收到，要在試算表看到對應的訂單才算數；程式碼、版本保存（GitHub）與公開網站是三件事，合併之後還要等 Pages 部署完成；Google Apps Script 搭配試算表適合展示，正式營運要考慮配額、同時寫入與備份。\n\n課堂之後我持續調整與擴充這個網站，現在的畫面與功能已經和課堂的初版不同，這裡呈現的是目前的樣子。",
     "badge": "課堂練習・虛構品牌",
-    "notice": "虛構品牌展示作品：店面、品牌數據、產品規格與地圖都是示意，網站不收款，也不是真實營業的店；訂單只會寫入示範用的試算表，請不要填真實個資。網站初版依老師的網站規格生成；照片為我與 AI 生成的示意素材。",
+    "notice": "虛構品牌展示作品：店面、品牌數據、產品規格與地圖都是示意，網站不收款，也不是真實營業的店；訂單只會寫入示範用的試算表，請不要填真實個資。網站初版依老師的網站規格，用 Claude Code 生成，之後我重新設計並持續調整；照片為我用 ChatGPT 生成的示意素材。",
     "tools": [
+      "Claude Code",
       "ChatGPT",
-      "Codex",
       "GitHub Pages",
       "Google Apps Script",
       "Google Sheets"
@@ -409,7 +409,7 @@ window.PORTFOLIO_WORKS = [
         "type": "image",
         "src": "works/potstickers-ai-coding-site/home-hero.jpg",
         "alt": "一煎鍾情網站首頁：深色夜景背景，聚光燈與粒子，用鍋貼照片填滿的大字「煎」，以及線上點餐與探索門市按鈕",
-        "caption": "① 首頁：用 Canvas 與 CSS 做出聚光燈、粒子，以及用鍋貼照片填滿的大字「煎」"
+        "caption": "① 首頁：聚光燈、粒子，以及用鍋貼照片填滿的大字「煎」"
       },
       {
         "type": "image",
@@ -422,18 +422,66 @@ window.PORTFOLIO_WORKS = [
         "src": "works/potstickers-ai-coding-site/stores.jpg",
         "alt": "一煎鍾情網站的門市區：台北旗艦店與信義概念店，顯示示範地址、營業時間、外送平台與地圖示意",
         "caption": "③ 門市：示範門市、營業時間與地圖示意，頁面標明並非真實店址"
+      },
+      {
+        "type": "image",
+        "src": "works/potstickers-ai-coding-site/pwa-icon-v2.jpg",
+        "alt": "PWA 圖示預覽：深色夜景與粉藍聚光燈中，發光圓圈裡的大字「煎」，並預覽方形、圓角、圓形與縮小尺寸的樣子",
+        "caption": "④ PWA 圖示：網站加入手機主畫面時顯示的圖示（用 ChatGPT 生成），預覽方形、圓角、圓形與小尺寸"
       }
     ],
     "links": [
       {
         "label": "開啟網站（GitHub Pages）",
         "url": "https://bhkisi999-tw.github.io/Potstickers/"
-      },
-      {
-        "label": "查看原始碼（GitHub）",
-        "url": "https://github.com/bhkisi999-TW/Potstickers"
       }
     ],
     "completedAt": "2026-11-27"
+  },
+  {
+    "id": "ai-coding-git-supabase-skill",
+    "title": "AI Coding 第二到四課：用 Git、Supabase 與 Skill，讓 AI 在受控範圍內改專案",
+    "category": "ai-workflow",
+    "summary": "在 VS Code 裡用 Claude Code 接手老師的鍋貼店專案：用 Git 留下每個版本、把訂單改接到 Supabase 資料庫，並把修改流程寫成 Skill，讓 AI 照規則改、用檢查與差異驗收。",
+    "description": "這是 11/30 到 12/03 的 AI Coding 第二到四課：我在 VS Code 裡使用 Claude Code 擴充功能，接手老師給的鍋貼店專案，練習怎麼讓 AI 在受控的範圍內修改程式，並用版本紀錄與自動檢查驗收。這週的成果大多是流程與程式碼，所以下面用圖來呈現。\n\n第一，版本管理（11/30～12/01）：先學專案結構、本機預覽與 Git。建立第一個版本之後，我把網站標題改成 Anon Tokyo、換掉首頁圖片，每一步都留下可以回溯的版本，也練習回到舊版、開分支與合併，並請 AI 只審查最新一次提交。\n\n第二，訂單改接真正的資料庫（12/02）：我用 Claude Code 的 Plan 模式新增「訂單查詢」頁，讓客人用訂單編號查詢品項、金額、狀態與更新時間；再把訂單從 Google 試算表改接到 Supabase：建立資料表、練習資料關聯，部署 create-order 與 get-order 兩支後端並測試，最後把網站改接過去並發布。金額與訂單編號由後端決定，網站只送商品與數量，前端沒有放任何機密金鑰。管理看板與歷史訂單仍留在原本的 Google 試算表，沒有一起搬過去。\n\n第三，把修改流程寫成 Skill（12/03）：遊戲畫面看起來正常，計算卻有錯。我先對照規則書，寫下操作、實際與預期，再請 AI 只修改指定的規則檔，用 npm run check、遊戲畫面與 Diff 一起驗收，通過後才 Commit。這堂共修正了成交規則（賣完後不再超賣）、清潔費與淨利公式、說話規則、口碑規則，以及倉庫盤點與每日任務。\n\n我也用 new-customers Skill 設計了一組「大學校園」客人：趕課大二生、熬夜研究生、社團總召，各有預算、喜好、忌口與五種情境台詞；並在 Skill 裡加上自己的檢查規則與禁止事項，例如不用真實人物的名字、不抄預設客人包。最後把這些版本推上我的 GitHub。\n\n這週學到的：AI 說「完成」不等於真的完成，要用檢查、畫面與 Diff 一起驗收；Prompt 交代這次要做什麼，Skill 保存反覆可用的做法與限制；Commit 保存版本，Push 才是上傳到 GitHub。",
+    "badge": "課堂練習",
+    "notice": "課堂練習：專案、規則書與資料表結構由老師提供，我完成的是修改、驗收，以及設計客人的部分；老師的提示詞與規則書原文不放在網站上。圖為我依 GitHub 上的版本紀錄與專案檔案整理的示意圖，不含任何金鑰。",
+    "tools": [
+      "VS Code",
+      "Claude Code",
+      "Git",
+      "GitHub",
+      "Supabase",
+      "Node.js"
+    ],
+    "coverImage": "works/ai-coding-git-supabase-skill/order-flow.svg",
+    "preview": [
+      {
+        "type": "image",
+        "src": "works/ai-coding-git-supabase-skill/order-flow.svg",
+        "alt": "訂單流程圖：客人的網站只送商品與數量，經 create-order 建立訂單、經 get-order 查詢訂單，資料存在 Supabase 資料庫的 orders、order_items、stores、products",
+        "caption": "① 訂單怎麼從網站走到資料庫（12/02）：金額與編號由後端決定，網站只送商品與數量"
+      },
+      {
+        "type": "image",
+        "src": "works/ai-coding-git-supabase-skill/version-timeline.svg",
+        "alt": "版本時間線：11/30 第一次存檔、12/01 改店名與換首頁圖片、12/02 送單與查詢改接 Supabase、12/03 七次版本，並列出七次版本的內容",
+        "caption": "② 每一步都留下可回溯的版本（11/30～12/03）：12/03 共 7 次版本"
+      },
+      {
+        "type": "image",
+        "src": "works/ai-coding-git-supabase-skill/controlled-workflow.svg",
+        "alt": "讓 AI 在受控範圍內修改的八個步驟：對照規則書、重現問題、限定範圍的計畫、AI 修改、自動檢查、實際畫面、檢查 Diff、Commit 並上傳 GitHub",
+        "caption": "③ 讓 AI 在受控範圍內修改（12/03）：先讀規則、先給計畫，用檢查、畫面與 Diff 驗收"
+      },
+      {
+        "type": "image",
+        "src": "works/ai-coding-git-supabase-skill/custom-customers.svg",
+        "alt": "三位自訂客人：趕課大二生預算 60、熬夜研究生預算 95、社團總召預算 110，各有想吃的菜、討厭的菜與台詞",
+        "caption": "④ 我設計的三位大學校園客人：有預算、喜好、忌口與情境台詞"
+      }
+    ],
+    "links": [],
+    "completedAt": "2026-11-30 ~ 2026-12-03"
   }
 ];
